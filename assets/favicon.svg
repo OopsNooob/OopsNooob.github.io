@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#1FAD6C" stroke="#143627" stroke-width="4"/>
+  <!-- Outer watermelon rind arc -->
+  <path d="M12 24 C12 41, 21 51, 32 51 C43 51, 52 41, 52 24 Z" fill="#143627"/>
+  <path d="M14.5 26 C15 40, 23 48.2, 32 48.2 C41 48.2, 49 40, 49.5 26 Z" fill="#5CE4A2"/>
+  <path d="M17.5 27 C18.5 38, 24.5 44.8, 32 44.8 C39.5 44.8, 45.5 38, 46.5 27 Z" fill="#FFE5EC"/>
+  <!-- Juicy coral watermelon flesh -->
+  <path d="M19.8 27.5 C21 36.5, 25.8 42.2, 32 42.2 C38.2 42.2, 43 36.5, 44.2 27.5 Z" fill="#FF5C8A"/>
+  <!-- Specular highlight -->
+  <path d="M23.5 30.5 C24.5 34.5, 27 37, 30.5 37.8" fill="none" stroke="#FFE5EC" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  <!-- Cute seeds -->
+  <ellipse cx="27.5" cy="33" rx="1.6" ry="2.4" transform="rotate(-12 27.5 33)" fill="#143627"/>
+  <ellipse cx="32" cy="35.5" rx="1.6" ry="2.4" fill="#143627"/>
+  <ellipse cx="36.5" cy="33" rx="1.6" ry="2.4" transform="rotate(12 36.5 33)" fill="#143627"/>
+  <!-- Top crisp outline bar -->
+  <path d="M12.5 25 L51.5 25" stroke="#143627" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Gloss highlight on green tile -->
+  <path d="M12 13.5 C16 10, 22 9.5, 27 9.5" fill="none" stroke="#9DF5CB" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+</svg>
