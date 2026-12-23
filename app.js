@@ -390,11 +390,11 @@
     modalTitleEl.textContent = payload.title;
     modalSubtitleEl.textContent = payload.subtitle || "";
     modalUrlInput.value = payload.copyValue;
-    modalCopyLabel.textContent = payload.copyButtonLabel || "Sao chép liên kết";
+    modalCopyLabel.textContent = payload.copyButtonLabel || "Copy link";
 
     if (payload.openHref) {
       modalOpenBtn.href = payload.openHref;
-      modalOpenLabel.textContent = payload.openButtonLabel || "Mở liên kết";
+      modalOpenLabel.textContent = payload.openButtonLabel || "Open link";
       if (payload.openInNewTab) {
         modalOpenBtn.setAttribute("target", "_blank");
         modalOpenBtn.setAttribute("rel", "noopener noreferrer");
@@ -442,12 +442,12 @@
       const value = currentModalPayload.copyValue;
       const copied = await copyText(value);
       if (copied) {
-        showToast(currentModalPayload.toastMessage || "Đã sao chép: " + value);
+        showToast(currentModalPayload.toastMessage || "Copied: " + value);
       } else {
         modalUrlInput.focus();
         modalUrlInput.select();
         modalUrlInput.setSelectionRange(0, value.length);
-        showToast("Hãy giữ/Ctrl+C để sao chép đường dẫn");
+        showToast("Press Ctrl+C or tap and hold to copy");
       }
     });
   }
@@ -478,8 +478,8 @@
           title: config.profile.name,
           subtitle: config.profile.subtitle,
           copyValue: pageUrl,
-          copyButtonLabel: "Sao chép liên kết trang",
-          toastMessage: "Đã sao chép liên kết trang!",
+          copyButtonLabel: "Copy page link",
+          toastMessage: "Copied page link!",
           openHref: "",
           shareText: config.profile.name + " (" + config.profile.subtitle + ")",
           shareUrl: pageUrl,
@@ -525,7 +525,7 @@
       const moreBtn = document.createElement("button");
       moreBtn.type = "button";
       moreBtn.className = "link-card__more";
-      moreBtn.setAttribute("aria-label", "Tùy chọn cho " + item.label);
+      moreBtn.setAttribute("aria-label", "Options for " + item.label);
       moreBtn.appendChild(createDotsIcon());
       moreBtn.addEventListener("click", function () {
         openActionModal(
@@ -534,10 +534,10 @@
             title: item.label,
             subtitle: item.handle || "",
             copyValue: item.url,
-            copyButtonLabel: "Sao chép liên kết",
-            toastMessage: "Đã sao chép link " + item.label,
+            copyButtonLabel: "Copy link",
+            toastMessage: "Copied " + item.label + " link",
             openHref: item.url,
-            openButtonLabel: "Mở " + item.label,
+            openButtonLabel: "Open " + item.label,
             openInNewTab: true,
             shareText: item.label + " — " + config.profile.name,
             shareUrl: item.url,
@@ -565,7 +565,7 @@
     const mainBtn = document.createElement("button");
     mainBtn.type = "button";
     mainBtn.className = "link-card__main";
-    mainBtn.setAttribute("aria-label", "Sao chép email liên hệ " + emailAddress);
+    mainBtn.setAttribute("aria-label", "Copy contact email " + emailAddress);
 
     mainBtn.appendChild(createPlatformBadge("email"));
 
@@ -587,7 +587,7 @@
     mainBtn.addEventListener("click", async function () {
       const copied = await copyText(emailAddress);
       if (copied) {
-        showToast("Đã sao chép: " + emailAddress);
+        showToast("Copied: " + emailAddress);
       } else {
         openActionModal(
           {
@@ -595,12 +595,12 @@
             title: config.email.label || "Contact Email",
             subtitle: config.profile.name,
             copyValue: emailAddress,
-            copyButtonLabel: "Sao chép email",
-            toastMessage: "Đã sao chép: " + emailAddress,
+            copyButtonLabel: "Copy email",
+            toastMessage: "Copied: " + emailAddress,
             openHref: mailtoUrl,
-            openButtonLabel: "Gửi email",
+            openButtonLabel: "Send email",
             openInNewTab: false,
-            shareText: "Email liên hệ: " + emailAddress,
+            shareText: "Contact email: " + emailAddress,
           },
           mainBtn
         );
@@ -610,7 +610,7 @@
     const moreBtn = document.createElement("button");
     moreBtn.type = "button";
     moreBtn.className = "link-card__more";
-    moreBtn.setAttribute("aria-label", "Tùy chọn cho " + (config.email.label || "Contact Email"));
+    moreBtn.setAttribute("aria-label", "Options for " + (config.email.label || "Contact Email"));
     moreBtn.appendChild(createDotsIcon());
     moreBtn.addEventListener("click", function () {
       openActionModal(
@@ -619,12 +619,12 @@
           title: config.email.label || "Contact Email",
           subtitle: config.profile.name,
           copyValue: emailAddress,
-          copyButtonLabel: "Sao chép email",
-          toastMessage: "Đã sao chép: " + emailAddress,
+          copyButtonLabel: "Copy email",
+          toastMessage: "Copied: " + emailAddress,
           openHref: mailtoUrl,
-          openButtonLabel: "Mở ứng dụng Mail",
+          openButtonLabel: "Open Mail app",
           openInNewTab: false,
-          shareText: "Email liên hệ: " + emailAddress,
+          shareText: "Contact email: " + emailAddress,
         },
         moreBtn
       );

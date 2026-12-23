@@ -1,8 +1,8 @@
 /* =====================================================================
- * Cấu hình trung tâm cho trang Bio-Link của Đỗ Đình Khang (@MelonK)
- * Muốn sửa tên, mô tả, avatar, thứ tự hoặc URL kênh: chỉ cần sửa file này.
- * Lưu ý: luôn dùng đường dẫn tương đối "./" cho tệp nội bộ để chạy chuẩn
- * cả ở https://oopsnooob.github.io/LinkTree/ lẫn https://oopsnooob.github.io/
+ * Central configuration for Đỗ Đình Khang (@MelonK)'s bio-link page.
+ * To update profile info, avatars, order, or URLs, edit only this file.
+ * Note: keep "./" relative paths for local assets so the site works on
+ * both https://oopsnooob.github.io/LinkTree/ and https://oopsnooob.github.io/
  * ===================================================================== */
 
 window.LINKTREE_CONFIG = {
@@ -11,11 +11,11 @@ window.LINKTREE_CONFIG = {
     subtitle: "@MelonK • Content & Code",
     sectionTitle: "[ My Socials ]",
     primaryAvatar: "https://github.com/OopsNooob.png?size=240",
-    primaryAvatarAlt: "Avatar GitHub của Đỗ Đình Khang (OopsNooob)",
+    primaryAvatarAlt: "GitHub avatar of Đỗ Đình Khang (OopsNooob)",
     secondaryAvatar: "./assets/melonk-avatar.jpg",
-    secondaryAvatarAlt: "Avatar chibi MelonK",
+    secondaryAvatarAlt: "MelonK chibi avatar",
   },
-  // Thứ tự hiển thị bắt buộc: YouTube -> Facebook -> GitHub -> LinkedIn -> Instagram -> X
+  // Display order: YouTube -> Facebook -> GitHub -> LinkedIn -> Instagram -> X
   links: [
     {
       id: "youtube",
@@ -55,7 +55,7 @@ window.LINKTREE_CONFIG = {
       url: "https://x.com/MichaelKhangDo2",
     },
   ],
-  // Tách user và domain để ghép lúc chạy, giảm bot quét địa chỉ email thô trong HTML
+  // Split user and domain to assemble at runtime and reduce raw email scraping
   email: {
     id: "email",
     label: "Contact Email",
